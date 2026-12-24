@@ -452,9 +452,10 @@ module.exports = NodeHelper.create({
           `[MMM-IntelliCenter] error trying to find a server. scheduling a retry in ${reconnectDelayMs / 1000} seconds`,
         );
         Log.error(e);
+        finder.close();
         this.resetFoundUnit();
         setTimeout(() => {
-          this.findServer(cb);
+          this.findServer(cb, reconnectCb);
         }, reconnectDelayMs);
       });
 
