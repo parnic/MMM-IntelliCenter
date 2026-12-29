@@ -7,7 +7,7 @@
   "repository": "https://github.com/parnic/MMM-IntelliCenter.git",
   "license": "MIT",
   "dependencies": {
-    "node-intellicenter": "^0.5.5"
+    "node-intellicenter": "^0.5.6"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
@@ -25,5 +25,8 @@
   "scripts": {
     "lint": "eslint . && stylelint intellicenter.css && prettier . --check && markdownlint-cli2 **/*.md",
     "lint:fix": "eslint . --fix && stylelint intellicenter.css --fix && prettier . --write && markdownlint-cli2 --fix **/*.md"
+  },
+  "allowScripts": {
+    "bufferutil@4.0.9": true
   }
 }
