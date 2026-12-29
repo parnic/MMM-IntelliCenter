@@ -423,13 +423,8 @@ module.exports = NodeHelper.create({
       Log.error(
         `[MMM-IntelliCenter] error attempting to connect to unit: ${ex}`,
       );
-      Log.error(
-        `[MMM-IntelliCenter] restarting the connection process in ${reconnectDelayMs / 1000} seconds`,
-      );
-
-      unitReconnectTimer = setTimeout(() => {
-        this.connect(cb, reconnectCb);
-      }, reconnectDelayMs);
+      // a socket error also emits "close", so this must replace that handler's timer rather than add one
+      reset();
     });
   },
 
